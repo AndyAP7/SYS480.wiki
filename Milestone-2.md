@@ -1,4 +1,5 @@
 ### Installing ADDS
+* `Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools`
 * `Install-ADDSForest -DomainName andy.local -InstallDNS`
 ### Installing DNS
 * `Install-WindowsFeature -Name DNS`
