@@ -15,7 +15,12 @@
 * `Enable-NetFirewallRule -DisplayGroup "Remote Desktop"`
 
 ### DHCP
-* `Add-DhcpServerv4Scope -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0`
+* `Add-DhcpServerv4Scope -Name "first-scope"-StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0`
 * `Set-DhcpServerv4OptionValue -ScopeId 10.0.17.0 -DnsServer 10.0.17.4 -Router 10.0.17.2`
+
+## Creating Domain Admin User
+* `$password = Read-Host "Enter PWD for user" -AsSecureString`
+* `New-ADUser -Name andy-adm -AccountPassword $password -Passwordneverexpires $true`
+* `Add-ADGroupMember -Identity "Domain Admins" -Members andy-adm`
 
 
