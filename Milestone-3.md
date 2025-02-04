@@ -34,3 +34,30 @@
 * Subnet: /24
 * Default Gateway: 10.0.17.2
 * DNS: 10.0.17.4
+
+### Accessing VCenter
+* https://vcenter.andy.local:5480 (for management interface)
+### Creating a new datacenter
+* Right click vcenter.andy.local, and click new datacenter
+* Right click on the datacenter named 480-andy and click add host
+* IP: 192.168.3.223
+* Use EXSi username and password
+
+### Joining VCenter to Domain
+#### On AD VM (win-server)
+* Go to CMD
+* net stop w32time
+* w32tm /config /syncfromflags:manual /manualpeerlist:"pool.ntp.org"
+* net start w32time
+* w32tm /config /update
+* w32tm /resync /rediscover 
+* Now join domain with domain admin
+* Reboot from management interface (https://vcenter.andy.local:5480)
+
+### Adding andy.local
+* Under administration go to Users and Groups
+* Select vsphere.local
+* Click add, and type andy.local and your password
+* Go to groups, and find administrators
+* Hit edit, and add your user under that group
+
