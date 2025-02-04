@@ -2,17 +2,13 @@
 * `Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools`
 * `Install-ADDSForest -DomainName andy.local -InstallDNS`
 ### Installing DNS
-* `Install-WindowsFeature -Name DNS`
+* `Install-WindowsFeature -Name DNS -IncludeManagementTools`
 ### Creating A and PTR Records
-##### A Records
-* `Add-DnsServerResourceRecordA -Name "vcenter.andy.local" -ZoneName "andy.local" -IPv4Address "10.0.17.3"`
-* `Add-DnsServerResourceRecordA -Name "480-fw" -ZoneName "andy.local" -IPv4Address "10.0.17.2"`
-* `Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "andy.local" -IPv4Address "10.0.17.100"`
-##### PTR Records
-* `Add-DnsServerResourceRecordPtr -Name "dc1" -ZoneName "255.in-addr.arpa" -PtrDomainName "10.0.17.4"`
-* `Add-DnsServerResourceRecordPtr -Name "vcenter.andy.local" -ZoneName "255.in-addr.arpa" -PtrDomainName "10.0.17.3"`
-* `Add-DnsServerResourceRecordPtr -Name "480-fw" -ZoneName "255.in-addr.arpa" -PtrDomainName "10.0.17.2"`
-* `Add-DnsServerResourceRecordPtr -Name "xubuntu-wan" -ZoneName "255.in-addr.arpa" -PtrDomainName "10.0.17.100"`
+* `Add-DnsServerResourceRecordA -Name "vcenter" -ZoneName "andy.local" -IPv4Address "10.0.17.3" -CreatePTR`
+* `Add-DnsServerResourceRecordA -Name "480-fw" -ZoneName "andy.local" -IPv4Address "10.0.17.2" -CreatePTR`
+* `Add-DnsServerResourceRecordA -Name "xubuntu-wan" -ZoneName "andy.local" -IPv4Address "10.0.17.100" -CreatePTR`
+* `Add-DnsServerResourceRecordPtr -Name "dc1" -ZoneName “17.0.10.in-addr.arpa” -AllowUpdateAny -PtrDomainName "dc1.andy.local."`
+
 
 ### Enabling RDP via Powershell
 * `Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0`
