@@ -43,7 +43,7 @@
 ### Pull Script
 * wget https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-server.sh
 * Execute the script
-* Shutdown, remove the CD,, and take snapshot
+* Shutdown, remove the CD, and take snapshot
 ### Clones
 * `$vm=Get-VM -Name ubuntu.base`
 * `$vmhost = Get-VMHost -Name "192.168.3.223"`
