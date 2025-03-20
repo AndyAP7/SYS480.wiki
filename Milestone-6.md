@@ -1,0 +1,2 @@
+## Reflection
+* I had quite some trouble with this lab, troubleshooting my code, using ansible once again, and bumps on the road that I didn't expect to occur. This lab has taken me the most time, and caused me the most stress. I have never been a good coder, so implementing more functions, troubleshooting them, and just working with code in general for me, has always been not too fun. 
